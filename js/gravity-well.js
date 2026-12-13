@@ -23,6 +23,8 @@ document.addEventListener('DOMContentLoaded', function () {
     const RIM = 430;                   // outer edge of the sheet (px)
     const CAMERA = 900;                // perspective distance (smaller = stronger depth)
     const SUN_SHIFT_X = -5;            // nudge the Sun left (west) in px; 0 = exact centre of the well
+    const FIT_R = 418;                 // fit the screen to this radius (just past Pluto's orbit)
+    const MAX_SCALE = 1.35;            // how big it may grow on large screens
 
     const wellZ = r => -DEPTH * SOFT / Math.sqrt(r * r + SOFT * SOFT);
 
@@ -82,9 +84,10 @@ document.addEventListener('DOMContentLoaded', function () {
     showSpeed();
     setPlaying(true);
 
-    function localDate(days) {
+    function localDate(days, withDay = true) {
         const d = new Date(J2000 + days * DAY_MS);
-        return `${d.getUTCDate()} ${T().months[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+        const monthYear = `${T().months[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+        return withDay ? `${d.getUTCDate()} ${monthYear}` : monthYear;
     }
 
     // Squeeze real distances (AU) into pixels, keeping the real order
@@ -100,13 +103,17 @@ document.addEventListener('DOMContentLoaded', function () {
         jupiter: [5.20288700, 0.04838624, 34.39644051, 3034.74612775, 14.72847983],
         saturn:  [9.53667594, 0.05386179, 49.95424423, 1222.49362201, 92.59887831],
         uranus:  [19.18916464, 0.04725744, 313.23810451, 428.48202785, 170.95427630],
-        neptune: [30.06992276, 0.00859048, -55.12002969, 218.45945325, 44.96476227]
+        neptune: [30.06992276, 0.00859048, -55.12002969, 218.45945325, 44.96476227],
+        // Dwarf planets. Pluto: JPL elements. Ceres: approximate (its tilt is ignored).
+        pluto:   [39.48211675, 0.24882730, 238.92903833, 145.20780515, 224.06891629],
+        ceres:   [2.7675, 0.0758, 160.7, 7826.6, 153.9]
     };
+    const DWARFS = ['pluto', 'ceres'];
 
     // Real outer planets barely move on screen, so they run faster than real.
     // Each is still slower than the planet inside it.
     // (Orbit times become: Jupiter ~5.9 yr, Saturn ~7.4 yr, Uranus ~14 yr, Neptune ~21 yr.)
-    const SPEED_BOOST = { jupiter: 2, saturn: 4, uranus: 6, neptune: 8 };
+    const SPEED_BOOST = { jupiter: 2, saturn: 4, uranus: 6, neptune: 8, pluto: 10 };
 
     const planets = Object.keys(elements).map(name => {
         const [a, e, L0, Lrate, peri] = elements[name];
@@ -116,7 +123,7 @@ document.addEventListener('DOMContentLoaded', function () {
         tag.className = 'name-tag';
         tag.textContent = el.getAttribute('data-name');
         system.appendChild(tag);
-        return { name, el, tag, a, e, L0, Lrate, peri: peri * RAD, boost: SPEED_BOOST[name] || 1 };
+        return { name, el, tag, a, e, L0, Lrate, peri: peri * RAD, boost: SPEED_BOOST[name] || 1, dwarf: DWARFS.includes(name) };
     });
     const earth = planets.find(p => p.name === 'earth');
 
@@ -152,6 +159,45 @@ document.addEventListener('DOMContentLoaded', function () {
         const a = 2.2 + Math.random() * 1.1;
         return { r: toPx(a), start: Math.random() * Math.PI * 2, rate: 2 * Math.PI / (365.25 * Math.pow(a, 1.5)) };
     });
+
+    // Kuiper belt (30 - 50 AU): icy bodies beyond Neptune, where Pluto lives
+    const kuiper = Array.from({ length: 350 }, () => {
+        const a = 30 + Math.random() * 20;
+        return { r: toPx(a), start: Math.random() * Math.PI * 2, rate: 2 * Math.PI / (365.25 * Math.pow(a, 1.5)) };
+    });
+
+    // Halley's Comet: real orbit (perihelion 9 Feb 1986, every ~75.3 years).
+    // It goes round the Sun backwards (orbit tilted 162 degrees), so it moves
+    // clockwise here while the planets move counterclockwise.
+    const halley = {
+        el: system.querySelector('.planet.halley'),
+        // Orbit time set so it returns on the real date, 28 July 2061
+        // (each lap varies by a year or two because Jupiter and Saturn tug on it)
+        a: 17.834, e: 0.96714,
+        period: (Date.UTC(2061, 6, 28) - Date.UTC(1986, 1, 9, 11)) / DAY_MS,
+        perihelion: (Date.UTC(1986, 1, 9, 11) - J2000) / DAY_MS,
+        node: 58.42 * RAD, argPeri: 111.33 * RAD, cosI: Math.cos(162.26 * RAD)
+    };
+    halley.tag = document.createElement('div');
+    halley.tag.className = 'name-tag';
+    system.appendChild(halley.tag);
+
+    // [distance AU, angle rad] of Halley for eccentric anomaly E
+    function halleyPoint(E) {
+        const { a, e, node, argPeri, cosI } = halley;
+        const r = a * (1 - e * Math.cos(E));
+        const nu = 2 * Math.atan2(Math.sqrt(1 + e) * Math.sin(E / 2), Math.sqrt(1 - e) * Math.cos(E / 2));
+        const u = argPeri + nu;
+        const x = Math.cos(node) * Math.cos(u) - Math.sin(node) * Math.sin(u) * cosI;
+        const y = Math.sin(node) * Math.cos(u) + Math.cos(node) * Math.sin(u) * cosI;
+        return [r, Math.atan2(y, x)];
+    }
+    function halleyAt(days) {
+        const M = (((days - halley.perihelion) / halley.period) % 1 + 1) % 1 * 2 * Math.PI;
+        let E = Math.PI;                                   // safe start for a very stretched orbit
+        for (let i = 0; i < 40; i++) E -= (E - halley.e * Math.sin(E) - M) / (1 - halley.e * Math.cos(E));
+        return halleyPoint(E);
+    }
 
     // ---- Drawing ----------------------------------------------------------
     let w, h, cx, cy, s;
@@ -211,12 +257,32 @@ document.addEventListener('DOMContentLoaded', function () {
 
         // Real oval orbits (the Sun sits off-centre, at one focus)
         planets.forEach(p => {
+            if (p.name === 'ceres') return;                 // Ceres sits inside the asteroid belt
             const pts = [];
             for (let i = 0; i <= 180; i++) {
                 const [r, angle] = orbitPoint(p, (i / 180) * Math.PI * 2);
                 pts.push(onSheet(toPx(r), angle));
             }
-            strokePath(pts, 'rgba(255, 255, 255, 0.55)', 1.2);
+            if (p.dwarf) ctx.setLineDash([4, 4]);
+            strokePath(pts, p.dwarf ? 'rgba(255, 255, 255, 0.3)' : 'rgba(255, 255, 255, 0.55)', 1.2);
+            ctx.setLineDash([]);
+        });
+
+        // Halley's long, stretched orbit
+        const hp = [];
+        for (let i = 0; i <= 240; i++) {
+            const [r, angle] = halleyPoint((i / 240) * Math.PI * 2);
+            hp.push(onSheet(toPx(r), angle));
+        }
+        ctx.setLineDash([2, 5]);
+        strokePath(hp, 'rgba(140, 220, 255, 0.35)', 1);
+        ctx.setLineDash([]);
+
+        // Kuiper belt
+        ctx.fillStyle = 'rgba(160, 200, 255, 0.45)';
+        kuiper.forEach(rock => {
+            const pos = onSheet(rock.r, rock.start + rock.rate * days);
+            ctx.fillRect(pos.x, pos.y, 1.2 * s, 1.2 * s);
         });
 
         // Asteroid belt
@@ -234,7 +300,26 @@ document.addEventListener('DOMContentLoaded', function () {
             pts.push(project(ex + MOON_PX * Math.cos(a), ey + MOON_PX * Math.sin(a), ez + 6));
         }
         strokePath(pts, 'rgba(255, 255, 255, 0.35)', 0.8);
+
+        // Halley's tail: points away from the Sun, longer when closer to the Sun
+        if (halleyNow) {
+            const [hr, ha] = halleyNow;
+            const head = onSheet(toPx(hr), ha);
+            const tail = Math.max(6, 90 * (1 - hr / 8)) * s;
+            const sunAt = onSheet(0, 0);
+            const dx = head.x - sunAt.x, dy = head.y - sunAt.y, len = Math.hypot(dx, dy) || 1;
+            const end = { x: head.x + dx / len * tail, y: head.y + dy / len * tail };
+            const g = ctx.createLinearGradient(head.x, head.y, end.x, end.y);
+            g.addColorStop(0, 'rgba(190, 235, 255, 0.85)');
+            g.addColorStop(1, 'rgba(190, 235, 255, 0)');
+            ctx.strokeStyle = g;
+            ctx.lineWidth = 3 * Math.max(s, 0.6);
+            ctx.lineCap = 'round';
+            ctx.beginPath(); ctx.moveTo(head.x, head.y); ctx.lineTo(end.x, end.y); ctx.stroke();
+            ctx.lineCap = 'butt';
+        }
     }
+    let halleyNow = null;
 
     function resize() {
         const dpr = window.devicePixelRatio || 1;
@@ -244,15 +329,17 @@ document.addEventListener('DOMContentLoaded', function () {
         // the near edge wider), then shrink it to fit the screen.
         s = 1; cx = 0; cy = 0;
         let minX = 0, maxX = 0, minY = 0, maxY = 0;
-        ring(RIM).forEach(p => {
+        // Fit to Pluto's farthest point, not the faint outer edge of the sheet,
+        // so the planets are as big as possible (only that edge gets trimmed)
+        ring(FIT_R).forEach(p => {
             minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x);
             minY = Math.min(minY, p.y); maxY = Math.max(maxY, p.y);
         });
         const TOP_ROOM = 60;                       // room for far-side planets
-        // Fit the space left on screen below the heading and controls
-        const top = system.getBoundingClientRect().top + window.scrollY;
-        const room = Math.max(window.innerHeight * 0.5, window.innerHeight - top - 10);
-        s = Math.min(1, (w - 10) / (maxX - minX), room / (maxY - minY + TOP_ROOM));
+        // Use almost a full screen of height (the page scrolls a little), and
+        // grow beyond the normal size on large screens; phones fit their width
+        const room = window.innerHeight * 0.92;
+        s = Math.min(MAX_SCALE, (w - 10) / (maxX - minX), room / (maxY - minY + TOP_ROOM));
         h = Math.ceil((maxY - minY + TOP_ROOM) * s);
         system.style.height = h + 'px';
         cx = w / 2;
@@ -262,7 +349,7 @@ document.addEventListener('DOMContentLoaded', function () {
         canvas.height = h * dpr;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         // Measure each body once here, not every frame
-        [sun, moon, ...planets.map(p => p.el), ...planets.map(p => p.tag)].forEach(el => {
+        [sun, moon, halley.el, halley.tag, ...planets.map(p => p.el), ...planets.map(p => p.tag)].forEach(el => {
             el._w = el.offsetWidth;
             el._h = el.offsetHeight;
         });
@@ -322,8 +409,18 @@ document.addEventListener('DOMContentLoaded', function () {
         place(moon, project(ex + MOON_PX * Math.cos(ma), ey + MOON_PX * Math.sin(ma), ez + 6), -50, planetScale, true);
         moon.style.visibility = SPEEDS[speedIndex] > 100 ? 'hidden' : 'visible';
 
+        // Halley's Comet (real position, no speed boost)
+        halleyNow = halleyAt(days);
+        const hPos = onSheet(toPx(halleyNow[0]), halleyNow[1]);
+        placeTag(halley.tag, hPos.x, place(halley.el, hPos, -50, planetScale, true), hPos);
+
         drawWell(days, earthXYZ);
-        if (dateLabel) dateLabel.textContent = T().datePrefix + localDate(days);
+        // While moving faster than 1 day per second the day number would race,
+        // so show only month and year; the full date returns when paused.
+        if (dateLabel) {
+            const text = T().datePrefix + localDate(days, !playing || speedIndex === 0);
+            if (dateLabel.textContent !== text) dateLabel.textContent = text;
+        }
         requestAnimationFrame(frame);
     }
 
@@ -332,9 +429,24 @@ document.addEventListener('DOMContentLoaded', function () {
         showSpeed();
         setPlaying(playing);
         planets.forEach(p => { p.tag.textContent = p.el.getAttribute('data-name'); });
+        halley.tag.textContent = halley.el.getAttribute('data-name');
         resize();
     });
 
+    // Read-only view of the simulation for js/learn.js (Moon phase, seasons)
+    window.SolarSim = {
+        get days() { return simDays; },
+        earthLongitude: d => planetAt(earth, d)[1],          // heliocentric, radians
+        moonLongitude: d => moonAngle(d),                    // geocentric, radians
+        // Real (no speed boost) position around the Sun in AU: [x, y]
+        helio(name, d) {
+            const [r, a] = planetAt(planets.find(p => p.name === name), d);
+            return [r * Math.cos(a), r * Math.sin(a)];
+        },
+        localDate
+    };
+
+    halley.tag.textContent = halley.el.getAttribute('data-name');
     window.addEventListener('resize', resize);
     resize();
     requestAnimationFrame(frame);

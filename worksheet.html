@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="images/icon-192.png">
+    <title>Solar System Worksheet</title>
+    <style>
+        body { font-family: system-ui, "Segoe UI", Tahoma, sans-serif; max-width: 800px; margin: 0 auto; padding: 24px; color: #111; background: #fff; }
+        h1 { font-size: 26px; margin: 0 0 16px; }
+        .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 20px; padding: 10px; background: #f1f4fb; border-radius: 8px; }
+        .toolbar button, .toolbar a, .toolbar select { font: inherit; padding: 6px 12px; border: 1px solid #7a8bb5; border-radius: 6px; background: #fff; color: #1d2b55; text-decoration: none; cursor: pointer; }
+        .head { display: flex; gap: 40px; margin-bottom: 14px; }
+        .head span { flex: 1; border-bottom: 1px solid #000; padding-bottom: 4px; }
+        .intro { margin-bottom: 18px; }
+        ol.questions li { margin-bottom: 22px; }
+        .line { display: block; border-bottom: 1px dotted #555; height: 24px; }
+        .answer { display: none; color: #0a7a2f; font-weight: bold; }
+        .show-answers .answer { display: inline; }
+        .order { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px 20px; margin-top: 10px; }
+        .order div { border-bottom: 1px solid #000; height: 28px; }
+        .order b { margin-inline-end: 6px; }
+        @media print { .toolbar { display: none; } body { padding: 0; } }
+    </style>
+</head>
+<body>
+    <div class="toolbar">
+        <select id="lang-select" aria-label="Language">
+            <option value="ps">پښتو</option>
+            <option value="fa">دری</option>
+            <option value="en">English</option>
+            <option value="ar">العربية</option>
+            <option value="ur">اردو</option>
+            <option value="tr">Türkçe</option>
+            <option value="fr">Français</option>
+            <option value="es">Español</option>
+        </select>
+        <button type="button" id="ws-print"></button>
+        <button type="button" id="ws-answers"></button>
+        <a href="index.html" id="ws-back"></a>
+    </div>
+    <div id="sheet"></div>
+
+    <script src="js/i18n.js"></script>
+    <script src="js/i18n-learn.js"></script>
+    <script src="js/worksheet.js"></script>
+</body>
+</html>

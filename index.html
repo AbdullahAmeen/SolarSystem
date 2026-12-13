@@ -3,9 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="images/icon-192.png">
     <title>Our Solar System in 8 Languages </title>
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/style.css">
+    <!-- Installable, works offline -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0f1937">
     <!-- Open Graph Meta Tags -->
     <meta property="og:title" content="زموږ شمسی نظام">
     <meta property="og:description" content="لمر او سیارې د هغوی په ریښتیني ځای او حرکت سره په درې بعدي ماډل کې وګورئ">
@@ -33,6 +37,7 @@
                 <h2 class="text-white" data-i18n="heading">زموږ شمسی نظام</h2>
                 <p class="text-white" data-i18n="subtitle">په یوه سیاره کلیک و کړئ ترڅو د هغې په هکله نور معلومات ولولی</p>
                 <p class="sim-date"></p>
+                <p class="info-strip" id="info-strip"></p>
                 <div class="time-controls">
                     <button type="button" id="tc-play" class="btn btn-sm btn-outline-light">⏸ ودرول</button>
                     <button type="button" id="tc-slower" class="btn btn-sm btn-outline-light" data-i18n-title="slower">−</button>
@@ -46,7 +51,19 @@
                         <input type="checkbox" id="tc-names" checked> <span data-i18n="names">نومونه</span>
                     </label>
                 </div>
-            </div> 
+                <div class="learn-bar">
+                    <button type="button" class="btn btn-sm btn-outline-info" data-panel="age" data-learn="btnAge">⚖️</button>
+                    <button type="button" class="btn btn-sm btn-outline-info" data-panel="scale" data-learn="btnScale">📏</button>
+                    <button type="button" class="btn btn-sm btn-outline-info" data-panel="quiz" data-learn="btnQuiz">❓</button>
+                    <a class="btn btn-sm btn-outline-info" href="worksheet.html" target="_blank" rel="noopener" data-learn="btnWorksheet">📄</a>
+                    <button type="button" class="btn btn-sm btn-outline-info" data-panel="sky" data-learn="btnSky">🔭</button>
+                    <button type="button" class="btn btn-sm btn-outline-info" data-panel="eclipse" data-learn="btnEclipse">🌘</button>
+                    <button type="button" class="btn btn-sm btn-outline-info" data-panel="compare" data-learn="btnCompare">🆚</button>
+                    <button type="button" class="btn btn-sm btn-outline-info" data-panel="seasons" data-learn="btnSeasons">🌍</button>
+                    <button type="button" class="btn btn-sm btn-outline-info" data-panel="share" data-learn="btnShare">🔗</button>
+                </div>
+                <p class="view-note" data-i18n="viewNote">دا شمسی نظام له پورته (د لمر له شمالي لوري) ښودل شوی، له همدې امله ټولې سیارې د ساعت د ستنو په خلاف لوري ګرځي</p>
+            </div>
         </div>
         <div class="row">
             <div class="col-12">
@@ -78,6 +95,10 @@
                     <div class="orbit neptune-orbit">
                         <div class="planet neptune"></div>
                     </div>
+                    <!-- Dwarf planets and a comet -->
+                    <div class="planet pluto"></div>
+                    <div class="planet ceres"></div>
+                    <div class="planet halley"></div>
                 </div>
             </div>
         </div>
@@ -86,6 +107,15 @@
                 <span id="close-popup" class="close">&times;</span>
                 <h2 id="planet-name"></h2>
                 <p id="planet-details"></p>
+                <button type="button" id="popup-listen" class="btn btn-sm listen-btn" hidden>🔊</button>
+                <div id="planet-facts"></div>
+            </div>
+        </div>
+        <!-- Panel for the learning tools (age & weight, true scale, quiz) -->
+        <div id="learn-panel" class="popup">
+            <div class="popup-content learn-content">
+                <span id="learn-close" class="close">&times;</span>
+                <div id="learn-body"></div>
             </div>
         </div>
         <div class="row justify-content-center">
@@ -101,7 +131,17 @@
     </div>
     <script src="js/bootstrap.bundle.min.js"></script>
     <script src="js/i18n.js"></script>
+    <script src="js/i18n-learn.js"></script>
+    <script src="js/facts.js"></script>
     <script src="js/script.js"></script>
     <script src="js/gravity-well.js"></script>
+    <script src="js/learn.js"></script>
+    <script src="js/learn2.js"></script>
+    <script>
+        // Offline support (only on the website, not when opened as a file)
+        if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+            navigator.serviceWorker.register('sw.js');
+        }
+    </script>
 </body>
 </html>

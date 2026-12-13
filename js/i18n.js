@@ -22,6 +22,7 @@
             today: 'نن',
             pickDate: 'نېټه وټاکئ:',
             names: 'نومونه',
+            viewNote: 'دا شمسی نظام له پورته (د لمر له شمالي لوري) ښودل شوی، له همدې امله ټولې سیارې د ساعت د ستنو په خلاف لوري ګرځي',
             speeds: ['یوه ورځ په یوه ثانیه کې', 'یوه اونۍ په یوه ثانیه کې', 'یوه میاشت په یوه ثانیه کې',
                 'درې میاشتې په یوه ثانیه کې', 'یو کال په یوه ثانیه کې'],
             months: ['جنوري', 'فبروري', 'مارچ', 'اپرېل', 'مۍ', 'جون',
@@ -40,7 +41,7 @@
                 mars: ['مریخ', 'مریخ د لمر څخه څلورمه لری سیاره ده، او اوومه لویه سیاره ده. د دې قطر 6,779 کیلومتره دی. مریخ د ځمکې نیمایي اندازه ده، د کم اکسیجن، د ډیری سړی هوا او د اوبو د نه موجودیت له وجهی، پدی سیاره کی د ژوند امکانات نه لیدل کیږی. مریخ په 687 ورځو کې د لمر شاوخوا یو بشپړ مدار تکمیلوی'],
                 jupiter: ['مشتري', 'مشتري د لمر څخه پنځمه لری سیاره ده، او زموږ په شمسی نظام کې ترټولو لویه سیاره ده، چې په مرکز کی یی لوی طوفان لیدل کیږی. مشتری د ګازو یوه غټه بلا ده چې په عمده توګه د هایدروجن او هیلیم څخه جوړ شوی ده، هیڅ جامده سطحه نلری. مشتری په 4333 ورځو کې د لمر شاوخوا یو بشپړ مدار تکمیلوي'],
                 saturn: ['زحل', 'زحل د لمر څخه شپږمه لری سیاره ده او زموږ په شمسی نظام کې دوهمه لویه سیاره ده. زحل د زړه راښکونکي حلقو له وجهی نه هم مشهوره. دا هم د مشتری په څیر د هایدروجن او هیلیم څخه جوړه ده. زحل په 10759 ورځو کې د لمر شاوخوا یو بشپړ مدار تکمیلوی'],
-                uranus: ['یورانوس', 'یورانوس د لمر څخه اوومه لری سیاره ده، او زموږ په شمسی نظام کې دریمه لویه سیاره ده. د دې قطر 51,118 کیلومتره، دا د یخ یوه غټه بلا ده چی ژیړ-نیلی رنګ لری. یا په بل عبارت، یورانوس د یخ او میتان له ګاز څخه جوړه شوی ده. یورانوس په 30687 ورځو کې د لمر شاوخوا یو بشپړ مدار تکمیلوی'],
+                uranus: ['یورانوس', 'یورانوس د لمر څخه اوومه لری سیاره ده، او زموږ په شمسی نظام کې دریمه لویه سیاره ده. د دې قطر 51,118 کیلومتره، دا د یخ یوه غټه بلا ده چی شین-آبي رنګ لري. یا په بل عبارت، یورانوس د یخ او میتان له ګاز څخه جوړه شوی ده. یورانوس په 30687 ورځو کې د لمر شاوخوا یو بشپړ مدار تکمیلوی'],
                 neptune: ['نیپتون', 'نیپتون زموږ په شمسی نظام کې اتمه او ترټولو لرې سیاره ده.او دا د موږ د شمسی نظام څلورمه لویه سیاره ده. په اتموسفیر کې یی د میتان ګاز له امله د ژور نیلي رنګ لپاره مشهوره ده. نیپتون په 60190 ورځو کې د لمر شاوخوا یو بشپړ مدار تکمیلوی']
             }
         },
@@ -59,6 +60,7 @@
             today: 'امروز',
             pickDate: 'انتخاب تاریخ:',
             names: 'نام‌ها',
+            viewNote: 'این منظومه شمسی از بالا (از سمت شمال آفتاب) نشان داده شده است؛ به همین دلیل همه سیاره‌ها خلاف جهت عقربه‌های ساعت می‌چرخند',
             speeds: ['یک روز در هر ثانیه', 'یک هفته در هر ثانیه', 'یک ماه در هر ثانیه',
                 'سه ماه در هر ثانیه', 'یک سال در هر ثانیه'],
             months: ['جنوری', 'فبروری', 'مارچ', 'اپریل', 'می', 'جون',
@@ -96,6 +98,7 @@
             today: 'Today',
             pickDate: 'Pick a date:',
             names: 'Names',
+            viewNote: 'You are looking at our solar system from the top (above the Sun\'s north side), so all the planets move counterclockwise',
             speeds: ['1 day per second', '1 week per second', '1 month per second',
                 '3 months per second', '1 year per second'],
             months: ['January', 'February', 'March', 'April', 'May', 'June',
@@ -134,6 +137,7 @@
         today: 'اليوم',
         pickDate: 'اختر تاريخًا:',
         names: 'الأسماء',
+        viewNote: 'أنت تنظر إلى نظامنا الشمسي من الأعلى (من فوق الجهة الشمالية للشمس)، لذلك تدور جميع الكواكب عكس اتجاه عقارب الساعة',
         speeds: ['يوم واحد في الثانية', 'أسبوع واحد في الثانية', 'شهر واحد في الثانية',
             'ثلاثة أشهر في الثانية', 'سنة واحدة في الثانية'],
         months: ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
@@ -171,6 +175,7 @@
         today: 'آج',
         pickDate: 'تاریخ منتخب کریں:',
         names: 'نام',
+        viewNote: 'آپ ہمارے نظامِ شمسی کو اوپر سے (سورج کی شمالی سمت سے) دیکھ رہے ہیں، اسی لیے تمام سیارے گھڑی کی سوئیوں کی مخالف سمت میں گھومتے ہیں',
         speeds: ['ایک دن فی سیکنڈ', 'ایک ہفتہ فی سیکنڈ', 'ایک مہینہ فی سیکنڈ',
             'تین مہینے فی سیکنڈ', 'ایک سال فی سیکنڈ'],
         months: ['جنوری', 'فروری', 'مارچ', 'اپریل', 'مئی', 'جون',
@@ -208,6 +213,7 @@
         today: 'Bugün',
         pickDate: 'Tarih seçin:',
         names: 'İsimler',
+        viewNote: 'Güneş sistemimize yukarıdan (Güneş\'in kuzey tarafından) bakıyorsunuz; bu yüzden tüm gezegenler saat yönünün tersine döner',
         speeds: ['Saniyede 1 gün', 'Saniyede 1 hafta', 'Saniyede 1 ay', 'Saniyede 3 ay', 'Saniyede 1 yıl'],
         months: ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran',
             'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'],
@@ -244,6 +250,7 @@
         today: 'Aujourd\'hui',
         pickDate: 'Choisir une date :',
         names: 'Noms',
+        viewNote: 'Vous regardez notre système solaire d\'en haut (au-dessus du côté nord du Soleil) : toutes les planètes tournent donc dans le sens inverse des aiguilles d\'une montre',
         speeds: ['1 jour par seconde', '1 semaine par seconde', '1 mois par seconde',
             '3 mois par seconde', '1 an par seconde'],
         months: ['janvier', 'février', 'mars', 'avril', 'mai', 'juin',
@@ -281,6 +288,7 @@
         today: 'Hoy',
         pickDate: 'Elige una fecha:',
         names: 'Nombres',
+        viewNote: 'Estás viendo nuestro sistema solar desde arriba (sobre el lado norte del Sol), por eso todos los planetas giran en sentido contrario a las agujas del reloj',
         speeds: ['1 día por segundo', '1 semana por segundo', '1 mes por segundo',
             '3 meses por segundo', '1 año por segundo'],
         months: ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
@@ -304,12 +312,25 @@
         }
     };
 
+    // First visit: use the browser's language if we have it, otherwise English.
+    // After that, the visitor's own choice from the menu is remembered.
+    function browserLanguage() {
+        const aliases = { prs: 'fa', pbu: 'ps', pst: 'ps' };   // Dari and Pashto variants
+        const wanted = navigator.languages || [navigator.language || ''];
+        for (const tag of wanted) {
+            const base = String(tag).toLowerCase().split('-')[0];
+            const code = aliases[base] || base;
+            if (LANGS[code]) return code;
+        }
+        return 'en';
+    }
+
     const STORE_KEY = 'solar-lang';
-    let current = 'ps';
+    let current = browserLanguage();
     try {
         const saved = localStorage.getItem(STORE_KEY);
         if (saved && LANGS[saved]) current = saved;
-    } catch (e) { /* storage blocked: use Pashto */ }
+    } catch (e) { /* storage blocked: use the browser language */ }
 
     function apply(code) {
         if (!LANGS[code]) return;
@@ -350,10 +371,26 @@
         document.dispatchEvent(new CustomEvent('langchange', { detail: code }));
     }
 
+    // Other files (js/i18n-learn.js) add their own text for each language here.
+    // Groups that already exist (like `bodies` or `learn`) are merged, not replaced.
+    function extend(code, more) {
+        const target = LANGS[code];
+        if (!target) return;
+        Object.keys(more).forEach(key => {
+            const v = more[key];
+            if (v && typeof v === 'object' && !Array.isArray(v) && target[key] && typeof target[key] === 'object') {
+                Object.assign(target[key], v);
+            } else {
+                target[key] = v;
+            }
+        });
+    }
+
     window.SolarI18n = {
         get lang() { return current; },
         get t() { return LANGS[current]; },
-        apply
+        apply,
+        extend
     };
 
     document.addEventListener('DOMContentLoaded', () => {
