@@ -1,7 +1,7 @@
 /* General Styles */
 body {
     margin-top: 50px;
-    background: black;
+    background-image: url(../data/webappbackgroundimage.png);
     overflow-x: hidden;
     font-size: 13px;
     padding: 0;
@@ -10,32 +10,37 @@ body {
 
 .solar-system {
     position: relative;
-    width: 100vw;
-    min-height:100vh;
+    width: 100%;
+    /* height is set by js/gravity-well.js to fit the well */
     display: flex;
     justify-content: center;
     align-items: center;
     overflow: visible;
-    margin-top: -50px;
-  
+    margin: 10px 0 20px;
+    isolation: isolate; /* keep planets' z-index below the popup */
 }
 
 .sun {
-    width: 80px;
-    height: 80px;
-    background: radial-gradient(circle, rgb(245, 241, 23), orange, rgb(248, 94, 5));
+    width: 90px;
+    height: 90px;
+    background: radial-gradient(circle at 30% 30%, rgb(255, 223, 0), rgb(255, 140, 0), rgb(243, 210, 22)); /* Yellow to Orange gradient */
     border-radius: 50%;
-    box-shadow: 0 0 50px yellow;
+    box-shadow: 0 0 90px 50px rgba(245, 225, 46, 0.6), /* Outer glow */
+                inset 0 0 10px rgba(255, 255, 255, 0.5), /* Inner glow */
+                0 0 10px rgba(255, 69, 0, 0.5); /* Outer shadow */
     position: absolute;
+    top: 0;
+    left: 0;
+    will-change: transform;
     cursor: pointer;
     z-index: 10;
 }
 
 .planet {
     position: absolute;
-    top: 50%;
+    top: 0;
     left: 0;
-    transform: translate(-50%, -50%);
+    will-change: transform; /* moved smoothly by js/gravity-well.js */
     border-radius: 50%;
     cursor: pointer;
     z-index: 1000; /* Keep planets on top */
@@ -49,61 +54,70 @@ body {
     transition: transform 0.5s ease-in-out;
 }
 
+/* Orbit wrappers no longer draw anything: orbits are drawn on the well */
 .orbit {
+    display: contents;
+}
+
+/* 3D gravity well: the see-through curved sheet the Sun sinks into.
+   Drawn by js/gravity-well.js, which also places the Sun and planets on it. */
+.well {
     position: absolute;
-    border: 0.5px dashed rgb(248, 246, 246);
-    border-radius: 50%;
-    z-index: 1; /* Ensure orbits stay behind planets */
-    pointer-events: none; /* Prevent orbits from blocking clicks */
-    animation: orbit-rotation linear infinite;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
 }
 
-/* Orbit Sizes */
-.mercury-orbit { width: 120px; height: 120px; animation-duration: 18s; }
-.venus-orbit { width: 180px; height: 180px; animation-duration: 25s; }
-.earth-orbit { width: 250px; height: 250px; animation-duration: 32s; }
-.mars-orbit { width: 320px; height: 320px; animation-duration: 40s; }
-.jupiter-orbit { width: 420px; height: 420px; animation-duration: 55s; }
-.saturn-orbit { width: 520px; height: 520px; animation-duration: 74s; }
-.uranus-orbit { width: 620px; height: 620px; animation-duration: 84s; }
-.neptune-orbit { width: 720px; height: 720px; animation-duration: 110s; }
-
-/* Planet Colors */
-.mercury { background: rgb(198, 199, 169); 
-height: 20px;
-width: 20px;
-border: 1px solid rgb(97, 93, 93);
-
+/* Planet Colors with Satellite Images */
+.mercury { 
+    background: url('../images/mercury.png') no-repeat center center / cover; /* Mercury image */
+    height: 30px;
+    width: 30px;
+    box-shadow: 0 0 8px 2px rgba(255, 255, 255, 0.35), 0 0 3px rgba(255, 255, 255, 0.6); /* sunlit glow so small planets stand out */
 }
-.venus { background: orange; 
-    height: 28px;
-    width: 28px;
-   }
-.earth { background: radial-gradient(circle, #44f518, #115a13, #2196f3,  #eff0ed);
-        height: 33px;
-        width: 33px;
- }
-.mars { background: radial-gradient(circle, rgb(112, 97, 97), rgb(138, 131, 90), tan, #e7dede); 
-        height: 23px;
-        width: 23px;}
-.jupiter { background: radial-gradient(circle, #e9ab82, #ec4f05);
+.venus { 
+    background: url('../images/venus.png') no-repeat center center / cover; /* Venus image */
+    height: 42px;
+    width: 42px;
+    box-shadow: 0 0 8px 2px rgba(255, 255, 255, 0.35), 0 0 3px rgba(255, 255, 255, 0.6); /* sunlit glow so small planets stand out */
+}
+.earth { 
+    background: url('../images/earth.png') no-repeat center center / cover; /* Earth image */
+    height: 44px;
+    width: 44px;
+    box-shadow: 0 0 8px 2px rgba(255, 255, 255, 0.35), 0 0 3px rgba(255, 255, 255, 0.6); /* sunlit glow so small planets stand out */
+}
+.mars { 
+    background: url('../images/mars.png') no-repeat center center / cover; /* Mars image */
+    height: 34px;
+    width: 34px;
+    box-shadow: 0 0 8px 2px rgba(255, 255, 255, 0.35), 0 0 3px rgba(255, 255, 255, 0.6); /* sunlit glow so small planets stand out */
+}
+.jupiter { 
+    background: url('../images/jupita.png') no-repeat center center / cover; /* Jupiter image */
+    height: 80px;
+    width: 80px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+.saturn { 
+    background: url('../images/saturn.png') no-repeat center center / cover; /* Saturn image */
+    height: 98px;
+    width: 98px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+.uranus { 
+    background: url('../images/uranus.png') no-repeat center center / cover; /* Uranus image */
     height: 52px;
     width: 52px;
-    border: 0.5px solid #ec4f05; }
-.saturn { background: radial-gradient(circle, #ece5d4, #ee6731);
-    height: 48px;
-    width: 48px; }
-.uranus { background: radial-gradient(circle, #91e6ec, #167986); 
-        height: 43px;
-        width: 43px;}
-.neptune { background: radial-gradient(circle, #5692ec, #0307f7); 
-    height: 40px;
-    width: 40px;}
-
-/* Orbit Animation */
-@keyframes orbit-rotation {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+.neptune { 
+    background: url('../images/neptune.png') no-repeat center center / cover; /* Neptune image */
+    height: 50px;
+    width: 50px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
 }
 
 /* Popup Styling */
@@ -124,13 +138,14 @@ border: 1px solid rgb(97, 93, 93);
     left: 50%;
     transform: translate(-50%, -50%);
     background: #363534;
-    padding: 10px;
+    padding: 6px;
     color: white;
     border: 1px solid rgb(255, 255, 255);
     text-align: center;
-    border-radius: 8px;
+    border-radius: 5px;
     box-shadow: 0 0 4px rgb(250, 249, 249);
     z-index: 2000;
+    font-size: 12px;
 }
 
 .close {
@@ -149,33 +164,154 @@ border: 1px solid rgb(97, 93, 93);
     
 }
 
-/* Responsive Styles */
-@media (max-width: 1200px) {
-    .solar-system {
-        transform: scale(0.9);
-    }
+/* Responsive: js/gravity-well.js scales the well to fit the screen */
+
+p.text-white{
+    margin-bottom: -20px;
 }
 
-@media (max-width: 992px) {
-    .solar-system {
-        transform: scale(0.8);
-    }
+.anchortags{
+    color: rgb(134, 230, 243);
+    font-size: 15px;
 }
 
-@media (max-width: 768px) {
-    .solar-system {
-        transform: scale(0.7);
-    }
+a{
+    text-decoration: none;
 }
 
+/* Language menu, always in the top-right corner */
+.lang-picker {
+    position: fixed;            /* stays in the corner while scrolling */
+    top: 12px;
+    right: 12px;
+    z-index: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px 6px 12px;
+    background: rgba(15, 25, 55, 0.88);
+    border: 2px solid rgb(255, 210, 90);
+    border-radius: 28px;
+    box-shadow: 0 0 12px rgba(255, 210, 90, 0.45);
+    color: #fff;
+    direction: ltr;
+}
+
+.lang-picker label {
+    margin: 0;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.lang-picker select {
+    background: transparent;
+    color: #fff;
+    border: none;
+    font-size: 18px;
+    font-weight: 600;
+    padding: 2px 4px;
+    cursor: pointer;
+    color-scheme: dark;
+    outline: none;
+}
+
+.lang-picker select option {
+    background: #0f1937;
+    color: #fff;
+}
+
+.lang-picker:hover {
+    box-shadow: 0 0 18px rgba(255, 210, 90, 0.8);
+}
+
+/* Phones: more compact button, and room above the heading so it doesn't cover it */
 @media (max-width: 576px) {
-    .solar-system {
-        transform: scale(0.6);
+    body {
+        margin-top: 64px;
+    }
+    .lang-picker {
+        top: 8px;
+        right: 8px;
+        padding: 3px 6px 3px 10px;
+    }
+    .lang-picker label {
+        font-size: 18px;
+    }
+    .lang-picker select {
+        font-size: 15px;
     }
 }
 
-@media (max-width: 400px) {
-    .solar-system {
-        transform: scale(0.5);
-    }
+/* Earth's Moon (no image file, so a grey shaded ball) */
+.moon {
+    width: 15px;
+    height: 15px;
+    background: radial-gradient(circle at 35% 35%, #f2f2f2, #9a9a9a 60%, #5c5c5c);
+    box-shadow: 0 0 4px rgba(255, 255, 255, 0.4);
+}
+
+/* Pashto name under each planet, moved by js/gravity-well.js */
+.name-tag {
+    position: absolute;
+    top: 0;
+    left: 0;
+    will-change: transform;
+    white-space: nowrap;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.85);
+    text-shadow: 0 0 3px #000, 0 0 6px #000;
+    pointer-events: none;
+}
+
+.hide-names .name-tag {
+    display: none;
+}
+
+/* Time controls */
+.time-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+    color: #fff;
+    position: relative;
+    z-index: 1;
+}
+
+.time-controls .btn {
+    min-width: 34px;
+}
+
+.tc-speed {
+    min-width: 150px;
+    color: rgb(255, 220, 120);
+}
+
+.tc-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin: 0 6px;
+}
+
+.tc-label input[type="date"] {
+    background: rgba(0, 0, 0, 0.5);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 4px;
+    padding: 1px 4px;
+    color-scheme: dark;
+}
+
+.sim-date {
+    color: rgb(255, 220, 120);
+    margin-top: 28px;
+    margin-bottom: 0;
+    font-size: 14px;
+    direction: rtl;
+    position: relative;
+    z-index: 1;
 }

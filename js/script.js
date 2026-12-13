@@ -29,7 +29,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Close popup when clicking outside of it
     window.addEventListener('click', (e) => {
-        if (!e.target.closest('.planet') && !e.target.closest('.sun') && !e.target.closest('.popup-content')) {
+        if (!e.target.closest('.planet') && !e.target.closest('.sun') &&!e.target.closest('.popup-content')) {
             popup.style.display = 'none';
         }
     });

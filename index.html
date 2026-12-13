@@ -1,53 +1,82 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ps" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Interactive Solar System</title>
+    <title>زموږ شمسی نظام</title>
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/style.css">
     <!-- Open Graph Meta Tags -->
-    <meta property="og:title" content="Interactive Solar System">
-    <meta property="og:description" content="Explore our solar system with this interactive model.">
-    <meta property="og:image" content="data/backgroundImage.PNG">
-    <meta property="og:url" content="https://github.com/AbdullahAmeen/SolarSystem/deployments/github-pages">
+    <meta property="og:title" content="زموږ شمسی نظام">
+    <meta property="og:description" content="لمر او سیارې د هغوی په ریښتیني ځای او حرکت سره په درې بعدي ماډل کې وګورئ">
+    <meta property="og:image" content="data/backgroundImage.png">
+    <meta property="og:url" content="https://abdullahameen.github.io/SolarSystem-Pashto/">
     <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
+    <div class="lang-picker">
+        <label for="lang-select" aria-label="Language">🌐</label>
+        <select id="lang-select" title="Language / ژبه / زبان / اللغة">
+            <option value="ps">پښتو</option>
+            <option value="fa">دری</option>
+            <option value="en">English</option>
+            <option value="ar">العربية</option>
+            <option value="ur">اردو</option>
+            <option value="tr">Türkçe</option>
+            <option value="fr">Français</option>
+            <option value="es">Español</option>
+        </select>
+    </div>
     <div class="container-fluid">
         <div class="row justify-content-center">
             <div class="col-12 text-center">
-                <h2 class="text-white">Our Solar System</h2>
-                <p class="text-white" > Click on a planet to read more about it.</p>
+                <h2 class="text-white" data-i18n="heading">زموږ شمسی نظام</h2>
+                <p class="text-white" data-i18n="subtitle">په یوه سیاره کلیک و کړئ ترڅو د هغې په هکله نور معلومات ولولی</p>
+                <p class="sim-date"></p>
+                <div class="time-controls">
+                    <button type="button" id="tc-play" class="btn btn-sm btn-outline-light">⏸ ودرول</button>
+                    <button type="button" id="tc-slower" class="btn btn-sm btn-outline-light" data-i18n-title="slower">−</button>
+                    <span id="tc-speed" class="tc-speed"></span>
+                    <button type="button" id="tc-faster" class="btn btn-sm btn-outline-light" data-i18n-title="faster">+</button>
+                    <button type="button" id="tc-today" class="btn btn-sm btn-outline-warning" data-i18n="today">نن</button>
+                    <label class="tc-label"><span data-i18n="pickDate">نېټه وټاکئ:</span>
+                        <input type="date" id="tc-date" min="1800-01-01" max="2100-12-31">
+                    </label>
+                    <label class="tc-label">
+                        <input type="checkbox" id="tc-names" checked> <span data-i18n="names">نومونه</span>
+                    </label>
+                </div>
             </div> 
         </div>
         <div class="row">
             <div class="col-12">
                 <div class="solar-system">
-                    <div class="sun" data-name="The Sun" data-details="Sun is a star at the center of our solar system. It's about 150 million km from Earth, and it's our solar system only star. Without the Sun's energy, life as we know it could not exist on our home planet."></div>
+                    <canvas class="well"></canvas>
+                    <div class="sun"></div>
                     <div class="orbit mercury-orbit">
-                        <div class="planet mercury" data-name="Mercury" data-details="Mercury is the planet nearest to the Sun, and the smallest planet in our solar system. It's diameter is 2,440 km."></div>
+                        <div class="planet mercury"></div>
                     </div>
                     <div class="orbit venus-orbit">
-                        <div class="planet venus" data-name="Venus" data-details="Venus is the second planet from the Sun, and the sixth largest planet. It's diameter is 12,104 km."></div>
+                        <div class="planet venus"></div>
                     </div>
                     <div class="orbit earth-orbit">
-                        <div class="planet earth" data-name="Earth" data-details="The only planet known to support life. It's also called our home planet, and it is the third planet from the Sun, and the fifth largest planet. It's diameter is 12,760 km."></div>
+                        <div class="planet earth"></div>
                     </div>
+                    <div class="planet moon"></div>
                     <div class="orbit mars-orbit">
-                        <div class="planet mars" data-name="Mars" data-details="Mars is the fourth planet from the Sun, and the seventh largest planet. It's diameter is 3,390 km. Mars is about half the size of Earth."></div>
+                        <div class="planet mars"></div>
                     </div>
                     <div class="orbit jupiter-orbit">
-                        <div class="planet jupiter" data-name="Jupiter" data-details="Jupiter is the fifth planet from the Sun, and the largest planet in our solar system, with a massive storm."></div>
+                        <div class="planet jupiter"></div>
                     </div>
                     <div class="orbit saturn-orbit">
-                        <div class="planet saturn" data-name="Saturn" data-details="Saturn is the sixth planet from the Sun, the second largest planet in our solar system.Known for its spectacular rings."></div>
+                        <div class="planet saturn"></div>
                     </div>
                     <div class="orbit uranus-orbit">
-                        <div class="planet uranus" data-name="Uranus" data-details="Uranus is the seventh planet from the Sun, and the third largest planet in our solar system. It'd diameter is 51,118 km. "></div>
+                        <div class="planet uranus"></div>
                     </div>
                     <div class="orbit neptune-orbit">
-                        <div class="planet neptune" data-name="Neptune" data-details="Neptune is the eighth and most distant planet in our solar system. It's the fourth largest planet."></div>
+                        <div class="planet neptune"></div>
                     </div>
                 </div>
             </div>
@@ -61,20 +90,18 @@
         </div>
         <div class="row justify-content-center">
             <div class="col-12 text-center">
-                <h5 style="color: white;" class="footer">Read more about the Solar System</h5>
-                <p style="color: white;">
-                    Our solar system has eight planets: Mercury, Venus, Earth, Mars, Jupiter, Saturn, 
-                    Uranus, and Neptune. There are five officially recognized dwarf planets 
-                    in our solar system: Ceres, Pluto, Haumea, Makemake, and Eris. For more information, click 
-                    <a href="https://science.nasa.gov/solar-system/planets/" target="_blank">here</a> <br>Data Source: <a href="https://www.nasa.gov/" target="_blank">NASA</a>
-                </p><br><br>
-                <p style="text-align: center; color: rgb(255, 255, 255); font-size: 15px;"> &copy;
-                    <script>document.write(new Date().getFullYear())</script> Abdullah Ameen
+                <h5 style="color: white;" class="footer" data-i18n="footerTitle">د شمسی نظام په هکله نور معلومات</h5>
+                <p style="color: white;" data-i18n-html="footerBody"></p><br><br>
+                <p style="text-align: center; color: rgb(255, 255, 255); font-size: 15px;">
+                    &copy; <span id="year"></span> - <span data-i18n="author">عــــــبداللـه امــین</span>
                 </p> <br>
+                <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
             </div>
         </div>
     </div>
     <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/i18n.js"></script>
     <script src="js/script.js"></script>
+    <script src="js/gravity-well.js"></script>
 </body>
 </html>
