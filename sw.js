@@ -2,7 +2,7 @@
 // visitors always get the newest version, and fall back to the saved copy
 // when offline. Images: use the saved copy first (they rarely change).
 // When you add or rename a file, add it to FILES and bump VERSION.
-const VERSION = 'solar-v2';
+const VERSION = 'solar-v3';
 const FILES = [
     './', 'index.html', 'worksheet.html', 'manifest.json',
     'css/bootstrap.min.css', 'css/style.css',

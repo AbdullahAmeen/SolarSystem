@@ -284,17 +284,17 @@
     const more = (code, learn) => window.SolarI18n.extend(code, { learn });
 
     more('ps', {
-        btnSky: '🔭 د نن شپې اسمان', btnEclipse: '🌘 لمر او سپوږمۍ نیونه', btnCompare: '🆚 سیارې پرتله کړئ',
+        btnSky: '🔭 د نن شپې اسمان', btnEclipse: '🌘 کسوف او خسوف', btnCompare: '🆚 سیارې پرتله کړئ',
         btnSeasons: '🌍 موسمونه', btnShare: '🔗 شریکول', listen: '🔊 واورئ', stopListen: '⏹ ودرول',
         sky: { title: 'د نن شپې اسمان', note: 'د اپلیکیشن د ښودل شوې نېټې لپاره، د افغانستان په څېر منځنیو شمالي عرض البلدونو څخه.',
             hidden: 'نه لیدل کیږي (لمر ته ډېره نږدې ده)', evening: 'له لمر لوېدو وروسته، په لوېدیځ کې',
             eveningNight: 'له ماښام څخه تر نیمې شپې وروسته', allNight: 'ټوله شپه', nightMorning: 'له نیمې شپې څخه تر سهار پورې',
             morning: 'له لمر راختو مخکې، په ختیځ کې', telescope: 'دوربین ته اړتیا لري' },
-        eclipse: { title: 'لمر او سپوږمۍ نیونه', nextSolar: 'راتلونکې لمر نیونې', nextLunar: 'راتلونکې سپوږمۍ نیونې',
+        eclipse: { title: 'کسوف (لمر نیونه) او خسوف (سپوږمۍ نیونه)', nextSolar: 'راتلونکي کسوفونه (لمر نیونې)', nextLunar: 'راتلونکي خسوفونه (سپوږمۍ نیونې)',
             total: 'بشپړه', annular: 'کړۍ ډوله', partial: 'نیمګړې',
-            solarHow: 'لمر نیونه هغه وخت پېښیږي چې سپوږمۍ د لمر او ځمکې ترمنځ راشي او سیوری یې په ځمکه ولوېږي (یوازې د نوې سپوږمۍ پر مهال).',
-            lunarHow: 'سپوږمۍ نیونه هغه وخت پېښیږي چې ځمکه د لمر او سپوږمۍ ترمنځ راشي او د ځمکې سیوری په سپوږمۍ ولوېږي (یوازې د بشپړې سپوږمۍ پر مهال).',
-            note: 'هره نیونه یوازې د ځمکې له ځینو برخو لیدل کیږي.' },
+            solarHow: 'کسوف (لمر نیونه) هغه وخت پېښیږي چې سپوږمۍ د لمر او ځمکې ترمنځ راشي او سیوری یې په ځمکه ولوېږي (یوازې د نوې سپوږمۍ پر مهال).',
+            lunarHow: 'خسوف (سپوږمۍ نیونه) هغه وخت پېښیږي چې ځمکه د لمر او سپوږمۍ ترمنځ راشي او د ځمکې سیوری په سپوږمۍ ولوېږي (یوازې د بشپړې سپوږمۍ پر مهال).',
+            note: 'هر کسوف یا خسوف یوازې د ځمکې له ځینو برخو لیدل کیږي.' },
         compare: { title: 'دوې نړۍ پرتله کړئ' },
         seasonsInfo: { title: 'ولې موسمونه لرو؟',
             text: 'د ځمکې محور 23.4 درجې کوږ دی. په جون کې شمالي نیمه کره لمر ته کږه وي: په شمال کې دوبی او په جنوب کې ژمی دی. په دسمبر کې برعکس وي. موسمونه د ځمکې او لمر د واټن له امله نه دي، بلکې د همدې کوږوالي له امله دي.' },
@@ -472,4 +472,63 @@
         noNight: 'El cielo no se oscurece aquí esta noche', forget: 'Olvidar mi ubicación',
         note: 'Para tu ubicación ({lat}°, {lon}°). Tu ubicación se queda en este dispositivo. Un puño con el brazo extendido cubre unos 10°.',
         dirs: ['norte', 'noreste', 'este', 'sureste', 'sur', 'suroeste', 'oeste', 'noroeste'] });
+})();
+
+// "Explore" button that holds the learning tools on phones
+(function () {
+    const E = { ps: 'وپلټئ', fa: 'کاوش کنید', en: 'Explore', ar: 'استكشف', ur: 'دریافت کریں', tr: 'Keşfet', fr: 'Explorer', es: 'Explorar' };
+    Object.keys(E).forEach(code => window.SolarI18n.extend(code, { learn: { btnExplore: E[code] } }));
+})();
+
+// Feedback form (opens the visitor's email app with the message filled in)
+(function () {
+    const fb = (code, btn, f) => window.SolarI18n.extend(code, { learn: { fbBtn: btn, fb: f } });
+    fb('ps', 'نظر راولېږئ', { title: 'خپل نظر موږ ته راولېږئ',
+        intro: 'کومه تېروتنه مو ولیده، نوې مفکوره لرئ، یا غواړئ ښه ژباړه وړاندیز کړئ؟ ستاسو نظر ته سترګې په لار یو.',
+        name: 'ستاسو نوم (اختیاري)', type: 'موضوع', types: ['مفکوره یا وړاندیز', 'یو شی کار نه کوي', 'د ژباړې سمون', 'نور'],
+        message: 'ستاسو پیغام', placeholder: 'خپل پیغام دلته ولیکئ…', send: 'برېښنالیک ولېږئ',
+        note: 'دا ستاسو د برېښنالیک اپلیکیشن پرانیزي او پیغام مو د لېږلو لپاره چمتو وي.',
+        or: 'یا مستقیم دې پتې ته ولیکئ:', copy: 'کاپي', copied: 'کاپي شو!', empty: 'مهرباني وکړئ لومړی پیغام ولیکئ.' });
+    fb('fa', 'ارسال نظر', { title: 'نظر خود را برای ما بفرستید',
+        intro: 'اشتباهی دیدید، ایده‌ای دارید یا می‌خواهید ترجمه بهتری پیشنهاد کنید؟ خوشحال می‌شویم از شما بشنویم.',
+        name: 'نام شما (اختیاری)', type: 'موضوع', types: ['ایده یا پیشنهاد', 'چیزی کار نمی‌کند', 'اصلاح ترجمه', 'دیگر'],
+        message: 'پیام شما', placeholder: 'پیام خود را اینجا بنویسید…', send: 'ارسال ایمیل',
+        note: 'این کار برنامه ایمیل شما را با پیام آماده ارسال باز می‌کند.',
+        or: 'یا مستقیم به این آدرس بنویسید:', copy: 'کاپی', copied: 'کاپی شد!', empty: 'لطفاً اول پیام خود را بنویسید.' });
+    fb('en', 'Send Feedback', { title: 'Send us your feedback',
+        intro: 'Found a mistake, have an idea, or want to suggest a better translation? We would love to hear from you.',
+        name: 'Your name (optional)', type: 'Topic', types: ['Idea or suggestion', 'Something is not working', 'Translation fix', 'Other'],
+        message: 'Your message', placeholder: 'Write your message here…', send: 'Send email',
+        note: 'This opens your email app with your message ready to send.',
+        or: 'Or write directly to:', copy: 'Copy', copied: 'Copied!', empty: 'Please write a message first.' });
+    fb('ar', 'أرسل ملاحظاتك', { title: 'أرسل لنا ملاحظاتك',
+        intro: 'هل وجدت خطأً، أو لديك فكرة، أو تريد اقتراح ترجمة أفضل؟ يسعدنا أن نسمع منك.',
+        name: 'اسمك (اختياري)', type: 'الموضوع', types: ['فكرة أو اقتراح', 'شيء لا يعمل', 'تصحيح ترجمة', 'أخرى'],
+        message: 'رسالتك', placeholder: 'اكتب رسالتك هنا…', send: 'إرسال بريد إلكتروني',
+        note: 'سيفتح هذا تطبيق البريد لديك ورسالتك جاهزة للإرسال.',
+        or: 'أو راسلنا مباشرة على:', copy: 'نسخ', copied: 'تم النسخ!', empty: 'يرجى كتابة رسالة أولًا.' });
+    fb('ur', 'رائے بھیجیں', { title: 'اپنی رائے ہمیں بھیجیں',
+        intro: 'کوئی غلطی نظر آئی، کوئی خیال ہے، یا بہتر ترجمہ تجویز کرنا چاہتے ہیں؟ ہمیں آپ سے سن کر خوشی ہوگی۔',
+        name: 'آپ کا نام (اختیاری)', type: 'موضوع', types: ['خیال یا تجویز', 'کچھ کام نہیں کر رہا', 'ترجمے کی درستی', 'دیگر'],
+        message: 'آپ کا پیغام', placeholder: 'اپنا پیغام یہاں لکھیں…', send: 'ای میل بھیجیں',
+        note: 'اس سے آپ کی ای میل ایپ کھل جائے گی اور آپ کا پیغام بھیجنے کے لیے تیار ہوگا۔',
+        or: 'یا براہِ راست اس پتے پر لکھیں:', copy: 'کاپی', copied: 'کاپی ہو گیا!', empty: 'براہِ کرم پہلے پیغام لکھیں۔' });
+    fb('tr', 'Geri bildirim gönder', { title: 'Bize geri bildirim gönderin',
+        intro: 'Bir hata mı buldunuz, bir fikriniz mi var ya da daha iyi bir çeviri mi önermek istiyorsunuz? Sizden haber almaktan memnuniyet duyarız.',
+        name: 'Adınız (isteğe bağlı)', type: 'Konu', types: ['Fikir veya öneri', 'Bir şey çalışmıyor', 'Çeviri düzeltmesi', 'Diğer'],
+        message: 'Mesajınız', placeholder: 'Mesajınızı buraya yazın…', send: 'E-posta gönder',
+        note: 'Bu, mesajınız gönderilmeye hazır şekilde e-posta uygulamanızı açar.',
+        or: 'Ya da doğrudan şu adrese yazın:', copy: 'Kopyala', copied: 'Kopyalandı!', empty: 'Lütfen önce bir mesaj yazın.' });
+    fb('fr', 'Envoyer un avis', { title: 'Envoyez-nous votre avis',
+        intro: 'Vous avez trouvé une erreur, vous avez une idée ou vous voulez proposer une meilleure traduction ? Nous serions ravis de vous lire.',
+        name: 'Votre nom (facultatif)', type: 'Sujet', types: ['Idée ou suggestion', 'Quelque chose ne fonctionne pas', 'Correction de traduction', 'Autre'],
+        message: 'Votre message', placeholder: 'Écrivez votre message ici…', send: 'Envoyer l\'e-mail',
+        note: 'Cela ouvre votre application de messagerie avec votre message prêt à être envoyé.',
+        or: 'Ou écrivez directement à :', copy: 'Copier', copied: 'Copié !', empty: 'Veuillez d\'abord écrire un message.' });
+    fb('es', 'Enviar comentarios', { title: 'Envíanos tus comentarios',
+        intro: '¿Encontraste un error, tienes una idea o quieres sugerir una mejor traducción? Nos encantará saber de ti.',
+        name: 'Tu nombre (opcional)', type: 'Tema', types: ['Idea o sugerencia', 'Algo no funciona', 'Corrección de traducción', 'Otro'],
+        message: 'Tu mensaje', placeholder: 'Escribe tu mensaje aquí…', send: 'Enviar correo',
+        note: 'Esto abre tu aplicación de correo con tu mensaje listo para enviar.',
+        or: 'O escribe directamente a:', copy: 'Copiar', copied: '¡Copiado!', empty: 'Por favor, escribe un mensaje primero.' });
 })();

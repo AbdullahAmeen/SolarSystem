@@ -1,7 +1,9 @@
 <!DOCTYPE html>
-<html lang="ps" dir="rtl">
+<html lang="ps" dir="rtl" translate="no" class="notranslate">
 <head>
     <meta charset="UTF-8">
+    <!-- The app has its own language menu, so browsers should not offer to translate -->
+    <meta name="google" content="notranslate">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="images/icon-192.png">
     <title>Our Solar System in 8 Languages </title>
@@ -37,7 +39,6 @@
                 <h2 class="text-white" data-i18n="heading">زموږ شمسی نظام</h2>
                 <p class="text-white" data-i18n="subtitle">په یوه سیاره کلیک و کړئ ترڅو د هغې په هکله نور معلومات ولولی</p>
                 <p class="sim-date"></p>
-                <p class="info-strip" id="info-strip"></p>
                 <div class="time-controls">
                     <button type="button" id="tc-play" class="btn btn-sm btn-outline-light">⏸ ودرول</button>
                     <button type="button" id="tc-slower" class="btn btn-sm btn-outline-light" data-i18n-title="slower">−</button>
@@ -51,16 +52,23 @@
                         <input type="checkbox" id="tc-names" checked> <span data-i18n="names">نومونه</span>
                     </label>
                 </div>
-                <div class="learn-bar">
-                    <button type="button" class="btn btn-sm btn-outline-info" data-panel="age" data-learn="btnAge">⚖️</button>
-                    <button type="button" class="btn btn-sm btn-outline-info" data-panel="scale" data-learn="btnScale">📏</button>
-                    <button type="button" class="btn btn-sm btn-outline-info" data-panel="quiz" data-learn="btnQuiz">❓</button>
-                    <a class="btn btn-sm btn-outline-info" href="worksheet.html" target="_blank" rel="noopener" data-learn="btnWorksheet">📄</a>
-                    <button type="button" class="btn btn-sm btn-outline-info" data-panel="sky" data-learn="btnSky">🔭</button>
-                    <button type="button" class="btn btn-sm btn-outline-info" data-panel="eclipse" data-learn="btnEclipse">🌘</button>
-                    <button type="button" class="btn btn-sm btn-outline-info" data-panel="compare" data-learn="btnCompare">🆚</button>
-                    <button type="button" class="btn btn-sm btn-outline-info" data-panel="seasons" data-learn="btnSeasons">🌍</button>
-                    <button type="button" class="btn btn-sm btn-outline-info" data-panel="share" data-learn="btnShare">🔗</button>
+                <!-- Phones: the learning tools fold into one "Explore" button; the note hides behind ⓘ -->
+                <div class="explore-row">
+                    <button type="button" class="btn explore-btn" id="explore-btn" aria-expanded="false" aria-controls="learn-bar">
+                        🧭 <span data-learn="btnExplore"></span> <span class="explore-arrow">▾</span>
+                    </button>
+                    <button type="button" class="btn note-btn" id="note-btn" aria-expanded="false" aria-label="Info">ⓘ</button>
+                </div>
+                <div class="learn-bar" id="learn-bar">
+                    <button type="button" class="btn btn-sm btn-outline-info" data-panel="age" data-learn="btnAge" data-icon="⚖️"></button>
+                    <button type="button" class="btn btn-sm btn-outline-info" data-panel="scale" data-learn="btnScale" data-icon="📏"></button>
+                    <button type="button" class="btn btn-sm btn-outline-info" data-panel="quiz" data-learn="btnQuiz" data-icon="❓"></button>
+                    <a class="btn btn-sm btn-outline-info" href="worksheet.html" target="_blank" rel="noopener" data-learn="btnWorksheet" data-icon="📄"></a>
+                    <button type="button" class="btn btn-sm btn-outline-info" data-panel="sky" data-learn="btnSky" data-icon="🔭"></button>
+                    <button type="button" class="btn btn-sm btn-outline-info" data-panel="eclipse" data-learn="btnEclipse" data-icon="🌘"></button>
+                    <button type="button" class="btn btn-sm btn-outline-info" data-panel="compare" data-learn="btnCompare" data-icon="🆚"></button>
+                    <button type="button" class="btn btn-sm btn-outline-info" data-panel="seasons" data-learn="btnSeasons" data-icon="🌍"></button>
+                    <button type="button" class="btn btn-sm btn-outline-info" data-panel="share" data-learn="btnShare" data-icon="🔗"></button>
                 </div>
                 <p class="view-note" data-i18n="viewNote">دا شمسی نظام له پورته (د لمر له شمالي لوري) ښودل شوی، له همدې امله ټولې سیارې د ساعت د ستنو په خلاف لوري ګرځي</p>
             </div>
@@ -121,7 +129,14 @@
         <div class="row justify-content-center">
             <div class="col-12 text-center">
                 <h5 style="color: white;" class="footer" data-i18n="footerTitle">د شمسی نظام په هکله نور معلومات</h5>
-                <p style="color: white;" data-i18n-html="footerBody"></p><br><br>
+                <p style="color: white;" data-i18n-html="footerBody"></p>
+                <!-- Feedback: opens a form; "Send" opens the visitor's email app -->
+                <div class="feedback-wrap">
+                    <button type="button" class="feedback-btn" data-panel="feedback">
+            
+                        <span data-learn="fbBtn">Send Feedback</span>
+                    </button>
+                </div>
                 <p style="text-align: center; color: rgb(255, 255, 255); font-size: 15px;">
                     &copy; <span id="year"></span> - <span data-i18n="author">عــــــبداللـه امــین</span>
                 </p> <br>

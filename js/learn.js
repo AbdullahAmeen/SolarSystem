@@ -56,7 +56,8 @@ document.addEventListener('DOMContentLoaded', function () {
             `<span>${SEASON_ICONS[north]} ${esc(l.north)}: ${esc(l.seasons[north])} · ` +
             `${SEASON_ICONS[south]} ${esc(l.south)}: ${esc(l.seasons[south])}</span>`;
     }
-    setInterval(updateStrip, 300);
+    // The live Moon-phase / season line was removed from the page; only run if it is put back
+    if (strip) setInterval(updateStrip, 300);
 
     // ------------------------------------------------------------- Panels
     const panel = document.getElementById('learn-panel');
@@ -311,13 +312,42 @@ document.addEventListener('DOMContentLoaded', function () {
     function relabel() {
         const l = L();
         if (!l) return;
-        document.querySelectorAll('[data-learn]').forEach(el => { el.textContent = l[el.dataset.learn]; });
+        document.querySelectorAll('[data-learn]').forEach(el => {
+            const label = l[el.dataset.learn] || '';
+            if (!el.dataset.icon) { el.textContent = label; return; }
+            // Tool buttons: full label on wide screens; on phones a tile with a
+            // big icon and the label without its leading emoji
+            const plain = label.replace(/^[^\p{L}\p{N}]+/u, '');
+            el.innerHTML = `<span class="lb-full">${esc(label)}</span>` +
+                `<span class="lb-icon" aria-hidden="true">${el.dataset.icon}</span><span class="lb-short">${esc(plain)}</span>`;
+        });
         updateStrip();
         if (openPanel && PANELS[openPanel]) PANELS[openPanel].redraw();
     }
     window.SolarPanels.register('age', renderAge);
     window.SolarPanels.register('scale', renderScale, null, true);
     window.SolarPanels.register('quiz', startQuiz, renderQuestion);
+
+    // ---- Phones: "Explore" opens/closes the tool grid, ⓘ shows the note ----
+    const exploreBtn = document.getElementById('explore-btn');
+    const learnBar = document.getElementById('learn-bar');
+    const noteBtn = document.getElementById('note-btn');
+    if (exploreBtn && learnBar) {
+        const setOpen = open => {
+            learnBar.classList.toggle('open', open);
+            exploreBtn.setAttribute('aria-expanded', String(open));
+        };
+        exploreBtn.addEventListener('click', () => setOpen(!learnBar.classList.contains('open')));
+        // Picking a tool folds the grid away again
+        learnBar.addEventListener('click', e => { if (e.target.closest('.btn')) setOpen(false); });
+    }
+    if (noteBtn) {
+        noteBtn.addEventListener('click', () => {
+            const show = !document.body.classList.contains('show-note');
+            document.body.classList.toggle('show-note', show);
+            noteBtn.setAttribute('aria-expanded', String(show));
+        });
+    }
 
     document.addEventListener('langchange', relabel);
     relabel();

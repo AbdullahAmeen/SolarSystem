@@ -310,6 +310,69 @@ document.addEventListener('DOMContentLoaded', function () {
     P.register('seasons', renderSeasons, null, true);
     P.register('share', renderShare);
 
+    // ----------------------------------------------------------- Feedback
+    // A static site cannot send mail itself, so "Send" opens the visitor's own
+    // email app with everything filled in. The address is put together here
+    // (not written whole in the page) to keep spam robots from collecting it.
+    const FEEDBACK_TO = ['abdullah.ameenn', 'gmail.com'].join('@');
+    const FEEDBACK_TOPICS_EN = ['Idea or suggestion', 'Something is not working', 'Translation fix', 'Other'];
+    const fbDraft = { name: '', topic: 0, message: '' };
+
+    function renderFeedback() {
+        const f = L().fb;
+        body.innerHTML = `<div class="fb-header"><h3>${esc(f.title)}</h3>` +
+            `<p class="fb-intro">${esc(f.intro)}</p></div>` +
+            `<form class="fb-form" id="fb-form" novalidate>` +
+            `<label class="fb-label" for="fb-name">${esc(f.name)}</label>` +
+            `<input class="fb-input" id="fb-name" type="text" maxlength="80" autocomplete="name" value="${esc(fbDraft.name)}">` +
+            `<span class="fb-label">${esc(f.type)}</span>` +
+            `<div class="fb-topics" role="radiogroup">${f.types.map((t, i) =>
+                `<button type="button" role="radio" class="fb-topic${i === fbDraft.topic ? ' active' : ''}" aria-checked="${i === fbDraft.topic}" data-topic="${i}">${esc(t)}</button>`).join('')}</div>` +
+            `<label class="fb-label" for="fb-message">${esc(f.message)}</label>` +
+            `<textarea class="fb-input fb-message" id="fb-message" rows="5" maxlength="3000" placeholder="${esc(f.placeholder)}">${esc(fbDraft.message)}</textarea>` +
+            `<p class="fb-error" id="fb-error" role="alert"></p>` +
+            `<button type="submit" class="fb-send">✉️ ${esc(f.send)}</button>` +
+            `<p class="learn-hint">${esc(f.note)}</p>` +
+            `</form>` +
+            `<div class="fb-direct"><span>${esc(f.or)}</span> <b dir="ltr">${esc(FEEDBACK_TO)}</b> ` +
+            `<button type="button" class="link-btn" id="fb-copy">${esc(f.copy)}</button></div>`;
+
+        const nameEl = document.getElementById('fb-name'), msgEl = document.getElementById('fb-message');
+        nameEl.addEventListener('input', () => { fbDraft.name = nameEl.value; });
+        msgEl.addEventListener('input', () => { fbDraft.message = msgEl.value; document.getElementById('fb-error').textContent = ''; });
+        body.querySelectorAll('.fb-topic').forEach(b => b.addEventListener('click', () => {
+            fbDraft.topic = Number(b.dataset.topic);
+            body.querySelectorAll('.fb-topic').forEach(x => {
+                const on = x === b;
+                x.classList.toggle('active', on);
+                x.setAttribute('aria-checked', String(on));
+            });
+        }));
+        document.getElementById('fb-form').addEventListener('submit', e => {
+            e.preventDefault();
+            if (!fbDraft.message.trim()) {
+                document.getElementById('fb-error').textContent = f.empty;
+                msgEl.focus();
+                return;
+            }
+            const lang = window.SolarI18n.lang;
+            const subject = `Solar System app – ${FEEDBACK_TOPICS_EN[fbDraft.topic]} [${lang}]`;
+            const bodyText = `${fbDraft.message.trim()}\n\n` +
+                (fbDraft.name.trim() ? `— ${fbDraft.name.trim()}\n` : '') +
+                `\n(${f.types[fbDraft.topic]} · ${lang} · ${location.href.split('#')[0]})`;
+            const mailto = `mailto:${FEEDBACK_TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
+            body.dataset.lastMailto = mailto;              // kept for testing
+            window.location.href = mailto;
+        });
+        document.getElementById('fb-copy').addEventListener('click', e => {
+            const btn = e.currentTarget;
+            const done = () => { btn.textContent = f.copied; };
+            if (navigator.clipboard) navigator.clipboard.writeText(FEEDBACK_TO).then(done, done);
+            else done();
+        });
+    }
+    P.register('feedback', renderFeedback);
+
     // ------------------------------------------------------- Read aloud
     // Uses the browser's built-in voices. Shown only when this device has a
     // voice for the language (most have English, Arabic, Urdu, Turkish,

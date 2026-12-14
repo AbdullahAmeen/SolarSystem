@@ -55,7 +55,12 @@ document.addEventListener('DOMContentLoaded', function () {
     function showSpeed() { speedLabel.textContent = T().speeds[speedIndex]; }
     function setPlaying(on) {
         playing = on;
-        playBtn.textContent = on ? T().pause : T().play;
+        // "⏸ Pause": the word is hidden on phones, leaving just the symbol
+        const label = on ? T().pause : T().play;
+        const cut = label.indexOf(' ');
+        playBtn.innerHTML = cut < 0 ? label
+            : `<span aria-hidden="true">${label.slice(0, cut)}</span><span class="hide-sm"> ${label.slice(cut + 1)}</span>`;
+        playBtn.setAttribute('aria-label', label.slice(cut + 1));
     }
 
     playBtn.addEventListener('click', () => setPlaying(!playing));
@@ -447,7 +452,16 @@ document.addEventListener('DOMContentLoaded', function () {
     };
 
     halley.tag.textContent = halley.el.getAttribute('data-name');
-    window.addEventListener('resize', resize);
+    // Phones change the screen height a little whenever the address bar slides
+    // in or out while scrolling; ignore that, so the picture doesn't jump.
+    // Only a new width (rotating, resizing a window) or a big height change counts.
+    let lastW = window.innerWidth, lastH = window.innerHeight;
+    window.addEventListener('resize', () => {
+        const wNow = window.innerWidth, hNow = window.innerHeight;
+        if (wNow === lastW && Math.abs(hNow - lastH) < lastH * 0.25) return;
+        lastW = wNow; lastH = hNow;
+        resize();
+    });
     resize();
     requestAnimationFrame(frame);
 });
